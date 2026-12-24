@@ -1,0 +1,7 @@
+extracted/
+output/
+__pycache__/
+*.pyc
+data/volte_rca/l3_dropped/
+data/volte_rca/l3_failed/
+data/ctg_north_worldpop_2020_1km.npz
