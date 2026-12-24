@@ -16,9 +16,9 @@ Robi drive test, 5–7 December 2026. Idle scanner and Active Mode M-PCell.
 
 - Draw Robi only.
 - Poor is RSRP below −120 dBm, RSRQ at or below −20 dB, and SINR at or below 0 dB.
-- A bad spot is a consecutive poor stretch of 300 to 500 m.
-- Idle RSRP: 8 poor stretches and 3 discrete areas.
-- Active RSRP: 4 poor stretches.
+- A bad spot is a consecutive poor stretch of 100 to 500 m.
+- Idle RSRP: 14 poor stretches and 3 discrete areas.
+- Active RSRP: 14 poor stretches.
 - Drop and failed calls: Operator Robi, Call Mode A and Call Mode B each SRVCC or VoLTE, status Dropped or Failed. That filter keeps 10 dropped calls and 2 failed calls.
 - Data Layer 3 is not in this repository.
 

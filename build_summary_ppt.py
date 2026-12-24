@@ -809,8 +809,8 @@ def _live_kpi() -> dict:
         "ranges": range_rows,
         "below": below,
         "median": float(rsrp.median()),
-        "idle_rsrp": rsrp_stats(idle, 11),
-        "active_rsrp": rsrp_stats(active, 4),
+        "idle_rsrp": rsrp_stats(idle, 17),
+        "active_rsrp": rsrp_stats(active, 14),
         "idle_rsrq": rsrq_stats(idle),
         "active_rsrq": rsrq_stats(active),
         "idle_sinr": sinr_stats(idle),
@@ -972,18 +972,18 @@ def _group_count(groups: list[dict], mode: str, solution: str) -> tuple[int, int
 
 
 def live_spot_count() -> int:
-    return 4
+    return 14
 
 
 def _active_spot_note() -> str:
     import json
     path = DESCRIPTIONS
     if not path.exists():
-        return "4 Active bad spots. Solutions are on the Bad Spot sheet."
+        return "14 Active bad spots. Solutions are on the Bad Spot sheet."
     rows = json.loads(path.read_text(encoding="utf-8"))
     active = [row for row in rows if str(row.get("mode", "")).lower().startswith("active") or "Active" in str(row.get("sheet", ""))]
     if not active:
-        active = rows[:4]
+        active = rows[:14]
     kinds = {}
     for row in active:
         key = str(row.get("final") or row.get("suggestions") or "see sheet")
@@ -1090,7 +1090,7 @@ def _bad_summary(prs: Presentation, page: int, pages: int, groups: list[dict]) -
 
     y = top + 0.38 + len(rows) * row_h
     x = left0
-    total_values = ["All bad spots", str(total), "100%", "", "A bad spot is a consecutive poor stretch of 300 to 500 m; blanks on that road count with the spot."]
+    total_values = ["All bad spots", str(total), "100%", "", "A bad spot is a consecutive poor stretch of 100 to 500 m; blanks on that road count with the spot."]
     for col, (value, width) in enumerate(zip(total_values, widths)):
         _box(slide, Inches(x), Inches(y), Inches(width), Inches(0.46), RGBColor(0xE8, 0xF0, 0xF6), LINE)
         if col == 0:

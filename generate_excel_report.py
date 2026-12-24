@@ -103,7 +103,7 @@ SVG_BLIP_NS = "http://schemas.microsoft.com/office/drawing/2016/SVG/main"
 IMAGE_REL_TYPE = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
 # PNG fallback -> SVG it was rendered from; these pictures get an SVG layer in the workbook.
 SVG_LAYERS: dict[Path, Path] = {}
-# A bad spot is a consecutive poor stretch of 300 to 500 m.
+# A bad spot is a consecutive poor stretch of 100 to 500 m.
 # The map marks those stretches; the table lists the longest ones a team can act on.
 BAD_SPOT_TABLE_MAX = 300
 REPORT_XLSX = OUTPUT_DIR / "CTG North_DriveTest_Report.xlsx"
@@ -1329,7 +1329,7 @@ def build_cover(
         "Cover \u2014 Active Mode first, then Idle. The bad-spot summary lists Active, then Idle.",
         "RSRP / RSRQ / SINR \u2014 Active Mode Robi UE on the left (combined all-band map with bad spots, then L900 / L1800 / L2100 / L2600). Idle scanner on the right, same layers. No site pies.",
         "Bad Spot RSRP / RSRQ / SINR are Idle. Bad Spot RSRP_Active / RSRQ_Active / SINR_Active apply the same poor-run rules to the Active Robi track. Each bad spot is its own large map, in order. The combined view has no circles.",
-        "Poor is RSRP below -120 dBm (red only; -115 through -120 is light red and is not poor), RSRQ at or below -20 dB (inside red -30 to -17), SINR at or below 0 dB (orange/red). A bad spot is a consecutive poor stretch of 300 to 500 m.",
+        "Poor is RSRP below -120 dBm (red only; -115 through -120 is light red and is not poor), RSRQ at or below -20 dB (inside red -30 to -17), SINR at or below 0 dB (orange/red). A bad spot is a consecutive poor stretch of 100 to 500 m.",
         "RSRP vs KPIs is Idle. RSRP vs KPIs_Active is the same chart set for the Active Robi UE.",
         "Sample Log \u2014 evenly spaced subset of the Idle samples (full logs: output/CTG_North_merged.csv.gz and output/CTG_North_active_merged.csv.gz).",
     ]
@@ -1457,7 +1457,7 @@ def _kind_label(kind: object, kpi: object = None) -> str:
 BAD_SPOT_KPI_NOTES = {
     "RSRP": (
         "Poor is RSRP below -120 dBm. Only the red bin is a bad spot. Light red, from -115 through -120, is not a bad spot. "
-        "A bad spot is a consecutive poor stretch of 300 to 500 m. Nearby stretches join one circle only when the joined poor road is still at most 500 m, "
+        "A bad spot is a consecutive poor stretch of 100 to 500 m. Nearby stretches join one circle only when the joined poor road is still at most 500 m, "
         "and a longer poor road is split into several circles. "
         "The combined view at the top is the all-band best-server map on satellite imagery, the same basemap as the "
         "RSRP sheet. The legend is on the left with the sample count of each colour, and there are no circles. "
@@ -1465,13 +1465,13 @@ BAD_SPOT_KPI_NOTES = {
     ),
     "RSRQ": (
         "Poor is RSRQ at or below -20 dB. That sits inside the red bin (-30 to -17); red above -20 is not a bad spot. "
-        "A bad spot is a consecutive poor stretch of 300 to 500 m. "
+        "A bad spot is a consecutive poor stretch of 100 to 500 m. "
         "Nearby runs join one circle, up to 10 km across, and separate pockets stay separate circles. "
         "The combined view at the top is the all-band best-server map on satellite imagery, the same basemap as the "
         "RSRP sheet. The legend is on the left with the sample count of each colour, and there are no circles."
     ),
     "SINR": (
-        "Poor is SINR at or below 0 dB (orange and red). A bad spot is a consecutive poor stretch of 300 to 500 m. "
+        "Poor is SINR at or below 0 dB (orange and red). A bad spot is a consecutive poor stretch of 100 to 500 m. "
         "Nearby runs join one circle, up to 10 km across. Where the poor road is spread out, "
         "several circles sit inside the same 10 km neighbourhood instead of one circle covering the good road between them. "
         "The combined view at the top is the all-band best-server map on satellite imagery, with no circles."
@@ -2347,7 +2347,7 @@ def _render_mode(df: pd.DataFrame, tag: str, extent, mode_label: str | None) -> 
     Set REUSE_IDLE_PLOTS=1 to keep existing Idle PNGs (Idle log unchanged) and only
     recompute spot tables — used when Active is retargeted to a new archive.
     Set REUSE_ROUTE_PLOTS=1 to keep existing coverage-route PNGs and redraw only
-    the bad-spot maps. Route colour rules are unchanged by the 300–500 m spot rule.
+    the bad-spot maps. Route colour rules are unchanged by the 100–500 m spot rule.
     """
     suffix = f"_{tag}" if tag else ""
     if tag == "active":

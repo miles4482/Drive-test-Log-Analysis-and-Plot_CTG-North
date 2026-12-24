@@ -4332,17 +4332,17 @@ def plot_sinr_coverage_map(
 #    RSRQ <= -20 dB (inside the red bin), SINR <= 0 dB (orange and red).
 # 2) A bin of road is 50 m. Its colour and its poor/good call both use the median
 #    of the samples in it, and poor bins are drawn on top of good ones.
-# 3) A bad spot is a consecutive poor stretch of 300 to 500 m. A run stays one
+# 3) A bad spot is a consecutive poor stretch of 100 to 500 m. A run stays one
 #    run across a gap of at most 150 m and 60 s on the same pass. A longer poor
 #    road is cut into pieces of at most 500 m. Runs within 2 km of each other
 #    join one circle only when the joined poor road is still at most 500 m and
 #    the union still spans at most 7 km. Pockets more than 2 km apart stay
 #    separate circles, and each circle is its own shape so it can be moved.
 # 4) Leftover poor bins that cover >= 1 km² stay a discrete (dotted) circle.
-#    Short poor patches below 300 m are left unmarked unless they form that area.
+#    Short poor patches below 100 m are left unmarked unless they form that area.
 # Idle best server is the strongest band in each scanner sweep (4 s or 40 m).
 # Active best server is the strongest Robi carrier sharing one timestamp.
-BAD_SPOT_MIN_CONSEC_M = 300.0
+BAD_SPOT_MIN_CONSEC_M = 100.0
 BAD_SPOT_MAX_CONSEC_M = 500.0
 BAD_SPOT_DISCRETE_AREA_KM2 = 1.0
 # Best-server samples are one scanner sweep apart (<= 40 m), so a poor stretch may
@@ -4382,9 +4382,9 @@ BAD_SPOT_MAX_ZOOMS = 300
 BAD_SPOT_MAX = BAD_SPOT_MAX_CONSEC + BAD_SPOT_MAX_DISCRETE
 BAD_SPOT_RULES = {
     # strict_less: a value equal to the threshold is not poor. -120 is the top of the red bin.
-    "RSRP": {"threshold": -120.0, "unit": "dBm", "min_consecutive_m": 300.0, "max_consecutive_m": 500.0, "max_consecutive": 2000, "strict_less": True},
-    "RSRQ": {"threshold": -20.0, "unit": "dB", "min_consecutive_m": 300.0, "max_consecutive_m": 500.0, "max_consecutive": 2000, "strict_less": False},
-    "SINR": {"threshold": 0.0, "unit": "dB", "min_consecutive_m": 300.0, "max_consecutive_m": 500.0, "max_consecutive": 2000, "strict_less": False},
+    "RSRP": {"threshold": -120.0, "unit": "dBm", "min_consecutive_m": 100.0, "max_consecutive_m": 500.0, "max_consecutive": 2000, "strict_less": True},
+    "RSRQ": {"threshold": -20.0, "unit": "dB", "min_consecutive_m": 100.0, "max_consecutive_m": 500.0, "max_consecutive": 2000, "strict_less": False},
+    "SINR": {"threshold": 0.0, "unit": "dB", "min_consecutive_m": 100.0, "max_consecutive_m": 500.0, "max_consecutive": 2000, "strict_less": False},
 }
 
 
@@ -4416,15 +4416,15 @@ LOGIC_LOCK = {
     "discrete_share": 0.50,
     "poor": {"RSRP": -120.0, "RSRQ": -20.0, "SINR": 0.0},
     "poor_strict": {"RSRP": True, "RSRQ": False, "SINR": False},
-    "min_consecutive_m": {"RSRP": 300.0, "RSRQ": 300.0, "SINR": 300.0},
+    "min_consecutive_m": {"RSRP": 100.0, "RSRQ": 100.0, "SINR": 100.0},
     "max_consecutive_m": {"RSRP": 500.0, "RSRQ": 500.0, "SINR": 500.0},
     "rsrp_greens": ("#008000", "#00FF00"),
     "ring_tiers": ((40, 2.6, 2.15, True), (250, 1.4, 0.70, False), (10**9, 0.8, 0.50, False)),
     # RSRQ and SINR bad-spot sheets are not in the workbook. The RSRP sheets
     # keep these circle counts. RSRQ and SINR rules still colour the KPI maps.
     "counts": {
-        "Bad Spot RSRP": (8, 3),
-        "Bad Spot RSRP_Active": (4, 0),
+        "Bad Spot RSRP": (14, 3),
+        "Bad Spot RSRP_Active": (14, 0),
     },
 }
 
